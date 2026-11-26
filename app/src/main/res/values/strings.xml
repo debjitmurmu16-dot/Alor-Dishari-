@@ -1,0 +1,28 @@
+<resources>
+    <string name="app_name">Alor Dishari</string>
+    <string name="institution_name">JAMTORA ALOR DISHARI ENGLISH TUITION</string>
+    <string name="institution_short">ALOR DISHARI</string>
+    <string name="tagline">Start with a Dream, Finish with a Future.</string>
+    <string name="teacher_name">Bhajahari Gorai</string>
+    <string name="teacher_qualification">M.A., B.Ed.</string>
+    <string name="teacher_subjects">English, Classes V–XII</string>
+    <string name="institution_location">Jamtora, Kamalpur</string>
+    <string name="phone_primary">8145614076</string>
+    <string name="phone_secondary">7908523487</string>
+    <string name="official_upi_id">bhajaharigorai8@okhdfcbank</string>
+    <string name="maps_url">https://maps.app.goo.gl/ySxSMN26ySBZPNnK6</string>
+    <string name="whatsapp_url">https://wa.me/918145614076</string>
+    <string name="nav_home">Home</string>
+    <string name="nav_about">About</string>
+    <string name="nav_courses">Courses</string>
+    <string name="nav_madhyamik">Madhyamik 2027</string>
+    <string name="nav_contact">Contact</string>
+    <string name="nav_learn">Learn</string>
+    <string name="nav_test">Test</string>
+    <string name="nav_progress">Progress</string>
+    <string name="nav_profile">Profile</string>
+    <string name="action_login">Login</string>
+    <string name="action_register">Register</string>
+    <string name="action_explore_courses">Explore Courses</string>
+    <string name="action_admission_enquiry">Admission Enquiry</string>
+</resources>

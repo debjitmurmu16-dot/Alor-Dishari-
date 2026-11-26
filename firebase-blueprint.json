@@ -1,0 +1,246 @@
+{
+  "entities": {
+    "RoleEntry": {
+      "title": "RoleEntry",
+      "description": "Trusted admin or teacher role lookup record.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "description": "Firebase Auth UID" },
+        "email": { "type": "string", "description": "Verified account email" },
+        "displayName": { "type": "string", "description": "Display name" },
+        "roleLabel": { "type": "string", "enum": ["SUPER_ADMIN", "TEACHER"] },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp" }
+      },
+      "required": ["uid", "email", "displayName", "roleLabel", "createdAt"]
+    },
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Student, parent, teacher, or admin account profile.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "studentCode": { "type": "string" },
+        "fullName": { "type": "string" },
+        "email": { "type": "string" },
+        "phone": { "type": "string" },
+        "guardianName": { "type": "string" },
+        "studentClass": { "type": "string", "enum": ["Class V", "Class VI", "Class VII", "Class VIII", "Class IX", "Class X", "Class XI", "Class XII", "Faculty", "Parent"] },
+        "role": { "type": "string", "enum": ["STUDENT", "PARENT", "TEACHER", "SUPER_ADMIN"] },
+        "accountStatus": { "type": "string", "enum": ["PENDING", "APPROVED", "SUSPENDED"] },
+        "preferredLanguage": { "type": "string", "enum": ["EN", "BN", "BILINGUAL"] },
+        "attendanceCount": { "type": "integer" },
+        "studyStreakDays": { "type": "integer" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "studentCode", "fullName", "email", "phone", "guardianName", "studentClass", "role", "accountStatus", "preferredLanguage", "attendanceCount", "studyStreakDays", "createdAt", "updatedAt"]
+    },
+    "CourseConfig": {
+      "title": "CourseConfig",
+      "description": "Editable course pricing and availability override.",
+      "type": "object",
+      "properties": {
+        "title": { "type": "string" },
+        "classLevel": { "type": "string" },
+        "session": { "type": "string" },
+        "priceInr": { "type": "integer" },
+        "availabilityStatus": { "type": "string", "enum": ["OPEN", "AFTER_TEST_EXAM", "CLOSED"] },
+        "availabilityNote": { "type": "string" },
+        "teacherName": { "type": "string" },
+        "description": { "type": "string" },
+        "learningMode": { "type": "string" },
+        "masterCourse": { "type": "boolean" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["title", "classLevel", "session", "priceInr", "availabilityStatus", "availabilityNote", "teacherName", "description", "learningMode", "masterCourse", "updatedAt"]
+    },
+    "Enrollment": {
+      "title": "Enrollment",
+      "description": "Independent course enrollment record per student and course.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "studentName": { "type": "string" },
+        "studentCode": { "type": "string" },
+        "courseId": { "type": "string" },
+        "courseTitle": { "type": "string" },
+        "session": { "type": "string" },
+        "feeAmount": { "type": "integer" },
+        "status": { "type": "string", "enum": ["PENDING", "ACTIVE", "COMPLETED", "REJECTED"] },
+        "masterCourseEligible": { "type": "boolean" },
+        "completionPercent": { "type": "integer" },
+        "teacherApprovedCompletion": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "studentName", "studentCode", "courseId", "courseTitle", "session", "feeAmount", "status", "masterCourseEligible", "completionPercent", "teacherApprovedCompletion", "createdAt", "updatedAt"]
+    },
+    "PaymentSubmission": {
+      "title": "PaymentSubmission",
+      "description": "UPI payment reference submission awaiting manual admin verification.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "studentName": { "type": "string" },
+        "studentCode": { "type": "string" },
+        "courseId": { "type": "string" },
+        "courseTitle": { "type": "string" },
+        "session": { "type": "string" },
+        "amountInr": { "type": "integer" },
+        "utrReference": { "type": "string" },
+        "upiIdUsed": { "type": "string" },
+        "status": { "type": "string", "enum": ["PENDING", "VERIFIED", "REJECTED"] },
+        "verifiedAmountInr": { "type": "integer" },
+        "rejectionReason": { "type": "string" },
+        "receiptNumber": { "type": "string" },
+        "masterCoursePayment": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "studentName", "studentCode", "courseId", "courseTitle", "session", "amountInr", "utrReference", "upiIdUsed", "status", "verifiedAmountInr", "masterCoursePayment", "createdAt", "updatedAt"]
+    },
+    "CertificateRecord": {
+      "title": "CertificateRecord",
+      "description": "Digital e-certificate issued or revoked by teacher/admin.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "certificateNumber": { "type": "string" },
+        "studentName": { "type": "string" },
+        "studentCode": { "type": "string" },
+        "courseId": { "type": "string" },
+        "courseTitle": { "type": "string" },
+        "classLevel": { "type": "string" },
+        "session": { "type": "string" },
+        "certificateType": { "type": "string", "enum": ["ENROLLMENT", "COMPLETION"] },
+        "teacherName": { "type": "string" },
+        "teacherQualification": { "type": "string" },
+        "status": { "type": "string", "enum": ["REQUESTED", "ISSUED", "REVOKED"] },
+        "revokeReason": { "type": "string" },
+        "issuedDateText": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "certificateNumber", "studentName", "studentCode", "courseId", "courseTitle", "classLevel", "session", "certificateType", "teacherName", "teacherQualification", "status", "issuedDateText", "createdAt", "updatedAt"]
+    },
+    "StudyMaterial": {
+      "title": "StudyMaterial",
+      "description": "Teacher-approved bilingual lesson, note, video, or homework.",
+      "type": "object",
+      "properties": {
+        "title": { "type": "string" },
+        "titleBn": { "type": "string" },
+        "classLevel": { "type": "string" },
+        "subject": { "type": "string" },
+        "chapter": { "type": "string" },
+        "topic": { "type": "string" },
+        "materialType": { "type": "string", "enum": ["NOTE", "VIDEO", "HOMEWORK", "SYLLABUS"] },
+        "contentEn": { "type": "string" },
+        "contentBn": { "type": "string" },
+        "vocabularyNote": { "type": "string" },
+        "resourceUrl": { "type": "string" },
+        "approved": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["title", "titleBn", "classLevel", "subject", "chapter", "topic", "materialType", "contentEn", "contentBn", "vocabularyNote", "approved", "createdAt", "updatedAt"]
+    },
+    "TestAttempt": {
+      "title": "TestAttempt",
+      "description": "Smart exam attempt result record.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "testTitle": { "type": "string" },
+        "category": { "type": "string" },
+        "totalQuestions": { "type": "integer" },
+        "correctCount": { "type": "integer" },
+        "incorrectCount": { "type": "integer" },
+        "unansweredCount": { "type": "integer" },
+        "score": { "type": "integer" },
+        "accuracyPercent": { "type": "integer" },
+        "timeTakenSeconds": { "type": "integer" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "testTitle", "category", "totalQuestions", "correctCount", "incorrectCount", "unansweredCount", "score", "accuracyPercent", "timeTakenSeconds", "createdAt"]
+    },
+    "AttendanceRecord": {
+      "title": "AttendanceRecord",
+      "description": "Online or offline tuition attendance entry.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "studentName": { "type": "string" },
+        "dateLabel": { "type": "string" },
+        "batchName": { "type": "string" },
+        "mode": { "type": "string", "enum": ["ONLINE", "OFFLINE"] },
+        "status": { "type": "string", "enum": ["PRESENT", "ABSENT"] },
+        "markedBy": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "studentName", "dateLabel", "batchName", "mode", "status", "markedBy", "createdAt"]
+    },
+    "Notice": {
+      "title": "Notice",
+      "description": "Institutional notice or motivational quote.",
+      "type": "object",
+      "properties": {
+        "title": { "type": "string" },
+        "titleBn": { "type": "string" },
+        "body": { "type": "string" },
+        "bodyBn": { "type": "string" },
+        "category": { "type": "string" },
+        "published": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["title", "titleBn", "body", "bodyBn", "category", "published", "createdAt", "updatedAt"]
+    }
+  },
+  "firestore": {
+    "/admins/{uid}": {
+      "schema": { "$ref": "#/entities/RoleEntry" },
+      "description": "Super admin role entries"
+    },
+    "/teachers/{uid}": {
+      "schema": { "$ref": "#/entities/RoleEntry" },
+      "description": "Teacher role entries"
+    },
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "Student, parent, teacher, and admin profiles"
+    },
+    "/courses/{courseId}": {
+      "schema": { "$ref": "#/entities/CourseConfig" },
+      "description": "Admin-managed course pricing and availability"
+    },
+    "/enrollments/{enrollmentId}": {
+      "schema": { "$ref": "#/entities/Enrollment" },
+      "description": "Independent course enrollment records"
+    },
+    "/payment_submissions/{paymentId}": {
+      "schema": { "$ref": "#/entities/PaymentSubmission" },
+      "description": "UPI payment submissions and verification records"
+    },
+    "/certificates/{certificateId}": {
+      "schema": { "$ref": "#/entities/CertificateRecord" },
+      "description": "Official e-certificates and verification records"
+    },
+    "/study_materials/{materialId}": {
+      "schema": { "$ref": "#/entities/StudyMaterial" },
+      "description": "Approved bilingual study materials and syllabus lessons"
+    },
+    "/test_attempts/{attemptId}": {
+      "schema": { "$ref": "#/entities/TestAttempt" },
+      "description": "Student test attempts and scores"
+    },
+    "/attendance_records/{recordId}": {
+      "schema": { "$ref": "#/entities/AttendanceRecord" },
+      "description": "Student online and offline attendance records"
+    },
+    "/notices/{noticeId}": {
+      "schema": { "$ref": "#/entities/Notice" },
+      "description": "Official institution notices and motivation"
+    }
+  }
+}
